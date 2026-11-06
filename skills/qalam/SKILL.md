@@ -5,7 +5,7 @@ license: MIT
 metadata:
     type: meta-skill
     role: intent-router
-    version: 1.0.0
+    version: 1.2.0
     registry-schema: 1
     always-load: arabic-writing-skill, arabic-grammar-skill
     final-pass: arabic-editing-skill
@@ -151,8 +151,10 @@ risk: none | religious | medical | legal | factual | minors
 ① arabic-editing-skill      (تشخيص)
 ② المهارة الأساسية          (إن كان الخلل بنيوياً)
 ③ arabic-writing-skill      (الأسلوب)
-④ arabic-grammar-skill      (النحو)
+④ arabic-grammar-skill      (النحو + المصدر)
 ```
+
+> **بوابة المصدر:** لا تُقبل تصحيحات «قاطعة» بلا `source_id` من `arabic-grammar-skill/references/sources.yaml`. وما لا مصدر له يبقى اقتراحاً. وراجع `source_policy.md` قبل الحكم.
 
 ### ٤.٣ عند الترجمة
 
@@ -242,6 +244,7 @@ cautions:
 | `media` | خبر/تقرير/تحقيق/حوار؟ | يحدد الأسلوب |
 | `copywriting` | المنتج؟ الجمهور؟ الوسيط؟ الدليل؟ | يحدد الفكرة |
 | `balagha` | تحليل أم إنتاج؟ | يحدد المخرج |
+| `editing` / `grammar` | تقرير بالأخطاء المصححة أم نص فقط؟ | يحدد المخرج ولا يفرض تقريراً |
 
 **قاعدة:** سؤال واحد لكل غموض. ولا تسأل عن معلومة موجودة في الطلب.
 
@@ -266,6 +269,8 @@ cautions:
 | ١٣ | استخدام `media` للمقال | المقال عند `essay` |
 | ١٤ | استخدام `essay` للخبر | الخبر عند `media` |
 | ١٥ | نسيان التحذيرات | دين/طب/قانون/وقائع |
+| ١٦ | تصحيح بلا مصدر | ارجع إلى `sources.yaml` و`source_policy.md` |
+| ١٧ | فرض تقرير في مهمة إبداعية | لا تقرير افتراضي؛ اسأل في التصحيح |
 
 ---
 
@@ -279,6 +284,8 @@ cautions:
 6. **لا تَعِد بمهارة مخطط لها** كأنها منشورة.
 7. **لا تتجاوز سؤال المذهب** في الخطبة.
 8. **لا تتجاهل الخطر** في حكايات الأطفال أو الوقائع.
+9. **لا تصحيح بلا مصدر**: ما لا `source_id` له يبقى اقتراحاً، لا تصحيحاً.
+10. **لا تفرض تقريراً**: في المهام الإبداعية لا تقرير افتراضي، وفي مهام التصحيح اسأل: تقرير أم نص فقط؟
 
 ---
 
