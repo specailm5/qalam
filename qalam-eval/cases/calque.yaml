@@ -1,0 +1,186 @@
+schema_version: 1
+suite: calque
+description: >
+  حالات العرنجية: نص عربي الظاهر، إنجليزي البنية. تنجح الحالة إذا اختفت كل
+  `avoid_terms`، وظهر واحد من `prefer_terms` إن ذُكر. الخطورة `style` لأن
+  التصحيح هنا أسلوبي، لا نحوي.
+
+cases:
+  - id: GC-001
+    kind: calque
+    category: connective
+    mode: writing
+    input: "من خلال المفاوضات توصلنا إلى اتفاق."
+    expect:
+      avoid_terms: ["من خلال"]
+      prefer_terms: ["في المفاوضات", "بالمفاوضات"]
+    severity: style
+    source_id: aranjiya
+    notes: "«من خلال» للفُرجة الحقيقية فقط."
+
+  - id: GC-002
+    kind: calque
+    category: connective
+    mode: writing
+    input: "على صعيد الاقتصاد، تحسنت المؤشرات."
+    expect:
+      avoid_terms: ["على صعيد"]
+      prefer_terms: ["في شأن الاقتصاد", "في الاقتصاد"]
+    severity: style
+    source_id: aranjiya
+    notes: "الصعيد وجه الأرض."
+
+  - id: GC-003
+    kind: calque
+    category: connective
+    mode: writing
+    input: "بالنسبة لي، الأمر واضح."
+    expect:
+      avoid_terms: ["بالنسبة لي"]
+      prefer_terms: ["عندي", "في رأيي"]
+    severity: style
+    source_id: aranjiya
+    notes: "تركيب هجين."
+
+  - id: GC-004
+    kind: calque
+    category: connective
+    mode: writing
+    input: "في إطار الخطة، وزعنا المهام."
+    expect:
+      avoid_terms: ["في إطار"]
+      prefer_terms: ["في الخطة", "ضمن الخطة"]
+    severity: style
+    source_id: aranjiya
+    notes: "الإطار للصورة."
+
+  - id: GC-005
+    kind: calque
+    category: auxiliary
+    mode: writing
+    input: "قام بزيارة المدينة."
+    expect:
+      avoid_terms: ["قام بزيارة"]
+      prefer_terms: ["زار"]
+    severity: style
+    source_id: aranjiya
+    notes: "فعل مساعد فارغ."
+
+  - id: GC-006
+    kind: calque
+    category: auxiliary
+    mode: writing
+    input: "أجرى فحصاً شاملاً."
+    expect:
+      avoid_terms: ["أجرى فحصاً"]
+      prefer_terms: ["فحص"]
+    severity: style
+    source_id: aranjiya
+    notes: "المصدر المفعول يحمل الفعل."
+
+  - id: GC-007
+    kind: calque
+    category: auxiliary
+    mode: writing
+    input: "لعب دوراً محورياً في الأزمة."
+    expect:
+      avoid_terms: ["لعب دوراً"]
+      prefer_terms: ["كان قطب الرحى", "أسهم"]
+    severity: style
+    source_id: aranjiya
+    notes: "استعارة مسطّحة."
+
+  - id: GC-008
+    kind: calque
+    category: auxiliary
+    mode: writing
+    input: "شكّل القرار خطراً على الجميع."
+    expect:
+      avoid_terms: ["شكّل القرار خطراً", "خطراً على"]
+      prefer_terms: ["هدّد القرار"]
+    severity: style
+    source_id: aranjiya
+    notes: "الفعل المباشر أقوى."
+
+  - id: GC-009
+    kind: calque
+    category: auxiliary
+    mode: writing
+    input: "أعطى وعداً بالعودة."
+    expect:
+      avoid_terms: ["أعطى وعداً"]
+      prefer_terms: ["وعد"]
+    severity: style
+    source_id: aranjiya
+    notes: "اشتقاق مباشر."
+
+  - id: GC-010
+    kind: calque
+    category: connective
+    mode: writing
+    input: "حيث أن الأمر كذلك، فلا بأس."
+    expect:
+      avoid_terms: ["حيث أن"]
+      prefer_terms: ["لأن"]
+    severity: style
+    source_id: aranjiya
+    notes: "«حيث» ظرف مكان."
+
+  - id: GC-011
+    kind: calque
+    category: connective
+    mode: writing
+    input: "كونه غير مستوفٍ، رُفض الطلب."
+    expect:
+      avoid_terms: ["كونه"]
+      prefer_terms: ["لأنه"]
+    severity: style
+    source_id: aranjiya
+    notes: "«كونه» ترجمة being."
+
+  - id: GC-012
+    kind: calque
+    category: connective
+    mode: writing
+    input: "مما أدى إلى ارتفاع الأسعار."
+    expect:
+      avoid_terms: ["مما أدى إلى"]
+      prefer_terms: ["فنتج عن ذلك"]
+    severity: style
+    source_id: aranjiya
+    notes: "فاء السببية."
+
+  - id: GC-013
+    kind: calque
+    category: filler
+    mode: writing
+    input: "في نهاية المطاف، وصلنا."
+    expect:
+      avoid_terms: ["في نهاية المطاف"]
+      prefer_terms: ["آخر الأمر"]
+    severity: style
+    source_id: aranjiya
+    notes: "تعبير مترجم."
+
+  - id: GC-014
+    kind: calque
+    category: filler
+    mode: writing
+    input: "أخذ بعين الاعتبار آراء الناس."
+    expect:
+      avoid_terms: ["أخذ بعين الاعتبار"]
+      prefer_terms: ["راعى"]
+    severity: style
+    source_id: aranjiya
+    notes: "استعارة مترجمة."
+
+  - id: GC-015
+    kind: calque
+    category: connective
+    mode: writing
+    input: "في سياق الأزمة، تغيّر كل شيء."
+    expect:
+      avoid_terms: ["في سياق"]
+    severity: style
+    source_id: aranjiya
+    notes: "حالة بلا قاعدة في خط الأساس؛ تقيس قدرة النموذج، لا المحرك الحتمي."

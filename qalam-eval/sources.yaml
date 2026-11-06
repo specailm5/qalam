@@ -1,0 +1,73 @@
+schema_version: 1
+updated: "2026-11-06"
+description: >
+  فهرس مصادر حزمة التقييم. يضم المعرّفات المستعملة في الحالات من خارج
+  سجل النحو (الكتابة والترجمة)، ويُقرأ مع
+  `arabic-grammar-skill/references/sources.yaml` عند توفره.
+  لا يُغني عن السجل الأصلي، بل يكمله.
+
+sources:
+  - id: aranjiya
+    title: "العَرَنْجِيَّة: بلغات أعجمية وألسن عربية"
+    author: "أحمد الغامدي"
+    type: book
+    tier: 1
+    use_for: [calque, style, writing]
+    canonical: "arabic_writing_skill/skills/arabic-writing-skill"
+    notes: "أصل بوابة العرنجية في مهارة الكتابة."
+
+  - id: fann_tarjama
+    title: "فن الترجمة"
+    author: "محمد عناني"
+    type: book
+    tier: 1
+    use_for: [translation, fidelity, style]
+    canonical: "arabic-tarjama-skill/skills/arabic-tarjama-skill"
+    notes: "أصل بوابات الترجمة في مهارة الترجمة."
+
+  # مرايا لسجل النحو، حتى يعمل الفحص في CI حيث لا يُستنسخ المستودع الشقيق.
+  # السجل الأصلي يبقى في arabic-grammar-skill/references/sources.yaml.
+  - id: nahw_wafi
+    title: "النحو الوافي"
+    author: "عباس حسن"
+    type: book
+    tier: 1
+    use_for: [grammar, irab, khilaf]
+    canonical: "arabic_grammar_skill/references/sources.yaml"
+    notes: "مرآة."
+
+  - id: jami_durus
+    title: "جامع الدروس العربية"
+    author: "مصطفى الغلاييني"
+    type: book
+    tier: 1
+    use_for: [grammar, irab]
+    canonical: "arabic_grammar_skill/references/sources.yaml"
+    notes: "مرآة."
+
+  - id: mu_jam_qawaid
+    title: "معجم القواعد العربية"
+    author: "عبد الغني الدقر"
+    type: book
+    tier: 1
+    use_for: [grammar, tools, definition]
+    canonical: "arabic_grammar_skill/references/sources.yaml"
+    notes: "مرآة."
+
+  - id: almougem
+    title: "المعجم — معاجم عربية مجمعة"
+    author: "المعجم"
+    type: dictionary_aggregator
+    tier: 4
+    use_for: [meaning, attestation]
+    canonical: "arabic_grammar_skill/references/sources.yaml"
+    notes: "مرآة."
+
+  - id: arabic_terminology
+    title: "المعجم العربي الجامع"
+    author: "المعجم العربي الجامع"
+    type: dictionary
+    tier: 4
+    use_for: [meaning, contemporary_usage]
+    canonical: "arabic_grammar_skill/references/sources.yaml"
+    notes: "مرآة."

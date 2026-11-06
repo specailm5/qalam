@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/specailm5/qalam/qalam-eval/case_schema.json",
+  "title": "Qalam Eval Case",
+  "description": "مخطط حالة اختبار واحدة في حزمة تقييم قلم. المشغّل يتحقق بنيوياً، وهذا المخطط للتوثيق والتحرير.",
+  "type": "object",
+  "required": ["id", "kind", "category", "mode", "input", "expect"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{1,3}-[0-9]{3}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["positive", "negative", "neutral", "calque", "voice", "translation", "writing"]
+    },
+    "category": { "type": "string", "minLength": 1 },
+    "mode": {
+      "type": "string",
+      "enum": ["proofread", "edit", "rewrite", "translation-review", "writing"]
+    },
+    "input": { "type": "string", "minLength": 1 },
+    "severity": {
+      "type": "string",
+      "enum": ["blocking", "major", "minor", "style"]
+    },
+    "source_id": { "type": "string", "minLength": 1 },
+    "notes": { "type": "string" },
+    "max_words": { "type": "integer", "minimum": 1 },
+    "expect": { "$ref": "#/$defs/expect" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "positive" } }, "required": ["kind"] },
+      "then": {
+        "required": ["severity", "source_id"],
+        "properties": {
+          "expect": {
+            "type": "object",
+            "required": ["before"],
+            "anyOf": [
+              { "required": ["after"] },
+              { "required": ["after_any"] }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "negative" } }, "required": ["kind"] },
+      "then": {
+        "properties": {
+          "expect": {
+            "type": "object",
+            "required": ["reject_before", "reject_after"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["neutral", "voice"] } }, "required": ["kind"] },
+      "then": {
+        "properties": {
+          "expect": {
+            "type": "object",
+            "required": ["unchanged"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["calque", "translation", "writing"] } }, "required": ["kind"] },
+      "then": {
+        "required": ["source_id"],
+        "properties": {
+          "expect": {
+            "type": "object",
+            "required": ["avoid_terms"]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "before": { "type": "string", "minLength": 1 },
+        "after": { "type": "string", "minLength": 1 },
+        "after_any": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "reject_before": { "type": "string", "minLength": 1 },
+        "reject_after": { "type": "string", "minLength": 1 },
+        "unchanged": { "const": true },
+        "forbidden": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "avoid_terms": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "prefer_terms": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "require_terms": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

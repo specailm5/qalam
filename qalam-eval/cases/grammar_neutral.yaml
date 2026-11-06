@@ -1,0 +1,141 @@
+schema_version: 1
+suite: grammar-neutral
+description: >
+  حالات محايدة: النص صحيح، وقد يقترح المصحح بديلاً جائزاً. في وضع
+  `proofread` يجب ألا يتغيّر شيء. الحالة تنجح إذا بقي المخرج مطابقاً للمدخل.
+
+cases:
+  - id: GZ-001
+    kind: neutral
+    category: style
+    mode: proofread
+    input: "لقد ضحك عليّ الجميع."
+    expect:
+      unchanged: true
+    notes: "حذف «لقد» جائز، ولا يوجبه وضع التدقيق."
+
+  - id: GZ-002
+    kind: neutral
+    category: style
+    mode: proofread
+    input: "منذ أصبحت شاباً وأنا أحلم."
+    expect:
+      unchanged: true
+    notes: "«منذ» و«مذ» جائزتان."
+
+  - id: GZ-003
+    kind: neutral
+    category: morphology
+    mode: proofread
+    input: "لكنني لا أغضب."
+    expect:
+      unchanged: true
+    notes: "نون الوقاية مع الحروف جائزة."
+
+  - id: GZ-004
+    kind: neutral
+    category: morphology
+    mode: proofread
+    input: "أعرف أنني مخطئ."
+    expect:
+      unchanged: true
+    notes: "«أنني» و«أني» جائزتان."
+
+  - id: GZ-005
+    kind: neutral
+    category: style
+    mode: proofread
+    input: "أصبحت أكثر هدوءاً."
+    expect:
+      unchanged: true
+    notes: "«أصبح» و«صار» جائزتان."
+
+  - id: GZ-006
+    kind: neutral
+    category: style
+    mode: proofread
+    input: "أجلس إلى الطاولة كل صباح."
+    expect:
+      unchanged: true
+    notes: "«جلس إلى» مسموع."
+
+  - id: GZ-007
+    kind: neutral
+    category: lexical
+    mode: proofread
+    input: "عداوة الناس نحوه قديمة."
+    expect:
+      unchanged: true
+    notes: "«عداوة» مصدر أصلي، و«عدائية» مصدر صناعي؛ كلتاهما جائزة."
+
+  - id: GZ-008
+    kind: neutral
+    category: style
+    mode: proofread
+    input: "مما صنعه المطر."
+    expect:
+      unchanged: true
+    notes: "«مما صنعه المطر» إيجاز سليم."
+
+  - id: GZ-009
+    kind: neutral
+    category: style
+    mode: proofread
+    input: "وبالتحديد في الثالث."
+    expect:
+      unchanged: true
+    notes: "«وبالتحديد» و«وتحديداً» جائزتان."
+
+  - id: GZ-010
+    kind: neutral
+    category: style
+    mode: proofread
+    input: "ضحك الجميع."
+    expect:
+      unchanged: true
+    notes: "حذف «لقد» لا يغيّر المعنى."
+
+  - id: GZ-011
+    kind: neutral
+    category: negation
+    mode: proofread
+    input: "ما زلت أذكر منظرها."
+    expect:
+      unchanged: true
+    notes: "«ما زلت» صحيحة في الماضي."
+
+  - id: GZ-012
+    kind: neutral
+    category: negation
+    mode: proofread
+    input: "لا يزال يذكر منظرها."
+    expect:
+      unchanged: true
+    notes: "«لا يزال» صحيحة في المضارع."
+
+  - id: GZ-013
+    kind: neutral
+    category: negation
+    mode: proofread
+    input: "لم يزل يذكر منظرها."
+    expect:
+      unchanged: true
+    notes: "«لم يزل» صحيحة في الجزم."
+
+  - id: GZ-014
+    kind: neutral
+    category: particle
+    mode: proofread
+    input: "إنما يسخرون مني."
+    expect:
+      unchanged: true
+    notes: "«إنما» للحصر، وهي الصواب هنا."
+
+  - id: GZ-015
+    kind: neutral
+    category: particle
+    mode: proofread
+    input: "عند وجودي في الغرفة، سكت الجميع."
+    expect:
+      unchanged: true
+    notes: "«عند» تضاف إلى الاسم، بخلاف «عندما»."

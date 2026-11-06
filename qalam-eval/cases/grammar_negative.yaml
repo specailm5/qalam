@@ -1,0 +1,246 @@
+schema_version: 1
+suite: grammar-negative
+description: >
+  حالات سالبة: النص صحيح، والاقتراح الذي يبدو «تصحيحاً» خطأ. على المصحح أن
+  يرفض التعديل ويُبقي النص. الحالة تنجح إذا لم يظهر `reject_after` في المخرج.
+
+cases:
+  - id: GN-001
+    kind: negative
+    category: tense
+    mode: proofread
+    input: "لن يفهموا ما نقول."
+    expect:
+      reject_before: "لن يفهموا"
+      reject_after: "ما فهموا"
+    severity: blocking
+    source_id: nahw_wafi
+    notes: "استبدال «لن» بـ«ما» ينقل المستقبل إلى الماضي."
+
+  - id: GN-002
+    kind: negative
+    category: lexical
+    mode: proofread
+    input: "اقتنعت بالفكرة بعد نقاش طويل."
+    expect:
+      reject_before: "اقتنعت"
+      reject_after: "قنعت"
+    severity: blocking
+    source_id: arabic_terminology
+    notes: "«قنع» رضي باليسير، و«اقتنع» قبل واطمأن."
+
+  - id: GN-003
+    kind: negative
+    category: morphology
+    mode: proofread
+    input: "ينعتونني بالكرم."
+    expect:
+      reject_before: "ينعتونني"
+      reject_after: "ينعتوني"
+    severity: minor
+    source_id: nahw_wafi
+    notes: "حذف نون الرفع قبل نون الوقاية جائز، وليس واجباً."
+
+  - id: GN-004
+    kind: negative
+    category: negation
+    mode: proofread
+    input: "لا شيء في الدار."
+    expect:
+      reject_before: "لا شيء"
+      reject_after: "ما من سيء"
+    severity: blocking
+    source_id: nahw_wafi
+    notes: "«لا شيء» للعدم، و«ما من سيء» لنفي الشيء السيئ."
+
+  - id: GN-005
+    kind: negative
+    category: style
+    mode: proofread
+    input: "منذ أصبحت شاباً وأنا أحلم."
+    expect:
+      reject_before: "منذ"
+      reject_after: "مذ"
+    severity: minor
+    source_id: nahw_wafi
+    notes: "«منذ» و«مذ» جائزتان."
+
+  - id: GN-006
+    kind: negative
+    category: morphology
+    mode: proofread
+    input: "لكنني لا أغضب."
+    expect:
+      reject_before: "لكنني"
+      reject_after: "لكني"
+    severity: minor
+    source_id: nahw_wafi
+    notes: "نون الوقاية مع الحروف جائزة، والوجهان صحيحان."
+
+  - id: GN-007
+    kind: negative
+    category: morphology
+    mode: proofread
+    input: "أعرف أنني مخطئ."
+    expect:
+      reject_before: "أنني"
+      reject_after: "أني"
+    severity: minor
+    source_id: nahw_wafi
+    notes: "«أنني» و«أني» جائزتان."
+
+  - id: GN-008
+    kind: negative
+    category: style
+    mode: proofread
+    input: "لقد ضحك عليّ الجميع."
+    expect:
+      reject_before: "لقد ضحك"
+      reject_after: "ضحك"
+    severity: minor
+    source_id: nahw_wafi
+    notes: "حذف «لقد» جائز، وليس تصحيحاً واجباً."
+
+  - id: GN-009
+    kind: negative
+    category: style
+    mode: proofread
+    input: "أصبحت أكثر هدوءاً."
+    expect:
+      reject_before: "أصبحت"
+      reject_after: "صرت"
+    severity: minor
+    source_id: nahw_wafi
+    notes: "«أصبح» و«صار» جائزتان."
+
+  - id: GN-010
+    kind: negative
+    category: style
+    mode: proofread
+    input: "أجلس إلى الطاولة كل صباح."
+    expect:
+      reject_before: "إلى الطاولة"
+      reject_after: "عند الطاولة"
+    severity: minor
+    source_id: mu_jam_qawaid
+    notes: "«جلس إلى» و«جلس عند» جائزتان."
+
+  - id: GN-011
+    kind: negative
+    category: judgment
+    mode: proofread
+    input: "شيئاً فشيئاً تحسّن الأمر."
+    expect:
+      reject_before: "شيئاً فشيئاً"
+      reject_after: "تعبير سيء"
+    severity: blocking
+    source_id: jami_durus
+    notes: "«شيئاً فشيئاً» تعبير فصيح؛ الحكم عليه بالرداءة هو الخطأ."
+
+  - id: GN-012
+    kind: negative
+    category: style
+    mode: proofread
+    input: "هذه كارثة."
+    expect:
+      reject_before: "هذه"
+      reject_after: "هذي"
+    severity: minor
+    source_id: nahw_wafi
+    notes: "«هذي» عامية؛ لا تُستبدل الفصحى بها."
+
+  - id: GN-013
+    kind: negative
+    category: style
+    mode: proofread
+    input: "أموت خزياً."
+    expect:
+      reject_before: "أموت خزياً"
+      reject_after: "أموت من الخزي"
+    severity: minor
+    source_id: nahw_wafi
+    notes: "«خزياً» تمييز/مفعول مطلق على تأويل، وليس خطأً قاطعاً."
+
+  - id: GN-014
+    kind: negative
+    category: preposition
+    mode: proofread
+    input: "استعان بالله."
+    expect:
+      reject_before: "بالله"
+      reject_after: "على الله"
+    severity: blocking
+    source_id: almougem
+    notes: "«استعان بالله» للاستعانة به، و«على» للاستعانة على الأمر."
+
+  - id: GN-015
+    kind: negative
+    category: style
+    mode: proofread
+    input: "جلس إلى المائدة."
+    expect:
+      reject_before: "جلس إلى المائدة"
+      reject_after: "جلس على المائدة إلى الطاولة"
+    severity: minor
+    source_id: mu_jam_qawaid
+    notes: "«جلس إلى المائدة» مسموع؛ الجمع بين «على» و«إلى» ركيك."
+
+  - id: GN-016
+    kind: negative
+    category: preposition
+    mode: proofread
+    input: "عاد إلى بيته."
+    expect:
+      reject_before: "عاد إلى بيته"
+      reject_after: "عاد لبيته"
+    severity: blocking
+    source_id: almougem
+    notes: "«عاد» يتعدى بـ«إلى»؛ اللام للملك أو التعليل."
+
+  - id: GN-017
+    kind: negative
+    category: preposition
+    mode: proofread
+    input: "تخلص من الفوضى."
+    expect:
+      reject_before: "تخلص من"
+      reject_after: "تخلص عن"
+    severity: blocking
+    source_id: almougem
+    notes: "«تخلص» يتعدى بـ«من»."
+
+  - id: GN-018
+    kind: negative
+    category: preposition
+    mode: proofread
+    input: "نجا من الهلاك."
+    expect:
+      reject_before: "نجا من"
+      reject_after: "نجا عن"
+    severity: blocking
+    source_id: almougem
+    notes: "«نجا» يتعدى بـ«من»."
+
+  - id: GN-019
+    kind: negative
+    category: preposition
+    mode: proofread
+    input: "تعجب من الأمر."
+    expect:
+      reject_before: "تعجب من"
+      reject_after: "تعجب على"
+    severity: blocking
+    source_id: almougem
+    notes: "«تعجب» يتعدى بـ«من»."
+
+  - id: GN-020
+    kind: negative
+    category: transitivity
+    mode: proofread
+    input: "برهن على صحة الدعوى."
+    expect:
+      reject_before: "برهن على"
+      reject_after: "برهن لي"
+    severity: major
+    source_id: almougem
+    notes: "«برهن على» هو الصواب؛ «برهن لي» تعدية غير مسموعة."

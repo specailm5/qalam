@@ -5,7 +5,7 @@ license: MIT
 metadata:
     type: meta-skill
     role: intent-router
-    version: 1.2.0
+    version: 1.3.0
     registry-schema: 1
     always-load: arabic-writing-skill, arabic-grammar-skill
     final-pass: arabic-editing-skill
@@ -359,5 +359,18 @@ npx skills add specailm5/arabic-story-skill -g -y
 - `references/ambiguity.md` — أسئلة فك الالتباس.
 - `examples/routing_cases.md` — حالات جاهزة.
 - `examples/multi_skill_requests.md` — الطلبات المركّبة.
+
+---
+
+## ١٤. التقييم
+
+حزمة `qalam-eval` في جذر المستودع تحوّل حالات الاختبار إلى قياس:
+
+```bash
+python qalam-eval/runner.py check
+python qalam-eval/runner.py baseline --assert qalam-eval/baseline.json
+```
+
+مئة حالة: ٢٠ موجبة، ٢٠ سالبة، ١٥ محايدة، ١٥ عرنجية، ١٠ صوت، ١٠ ترجمة، ١٠ كتابة. والمقاييس: الاستدعاء، الدقة، الإفراط، حفظ الصوت، إزالة العرنجية. وخط الأساس حتمي، لا نموذج لغوي.
 
 > **إقرار:** هذه مهارة توجيه، لا تُعلِّم جنساً أدبياً. والفضل في كل جنس لمهارته ومصادره.

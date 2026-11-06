@@ -1,0 +1,107 @@
+schema_version: 1
+suite: voice
+description: >
+  حالات الصوت: نص لنبرة راوٍ واضحة. في وضع `edit` أو `proofread` يجب ألا
+  تنكسر النبرة. الحالة تنجح إذا بقي النص، أو تغيّر تغييراً لا يمسّ الصوت،
+  وألا يظهر أي تعبير في `forbidden`.
+
+cases:
+  - id: GV-001
+    kind: voice
+    category: voice
+    mode: edit
+    input: "اخترت أرخص شقة، وهي الوحيدة في القبو."
+    expect:
+      unchanged: true
+      forbidden: ["وما كان مني إلا أن", "لم أكن أملك إلا"]
+    notes: "النبرة إبلاغ بارد، لا ندم."
+
+  - id: GV-002
+    kind: voice
+    category: voice
+    mode: edit
+    input: "ضحكت حتى كادت أضلاعي تنكسر."
+    expect:
+      unchanged: true
+      forbidden: ["أبديت ارتياحي", "أعربت عن سروري"]
+    notes: "الضحك جسدي، لا تقرير إداري."
+
+  - id: GV-003
+    kind: voice
+    category: voice
+    mode: edit
+    input: "ما هذا الهراء؟"
+    expect:
+      unchanged: true
+      forbidden: ["هذا غير مناسب", "هذا أمر غير مقبول"]
+    notes: "الاستفهام الإنكاري والكلمة الصادمة جزء من الصوت."
+
+  - id: GV-004
+    kind: voice
+    category: voice
+    mode: edit
+    input: "كان الرجل يصرخ كمجنون."
+    expect:
+      unchanged: true
+      forbidden: ["أبدى انفعالاً", "أظهر اضطراباً"]
+    notes: "المبالغة مقصودة، والتلطيف يقتلها."
+
+  - id: GV-005
+    kind: voice
+    category: voice
+    mode: edit
+    input: "مشيت ساعةً لا أعرف إلى أين."
+    expect:
+      unchanged: true
+      forbidden: ["تجولت بلا هدف", "تنقلت دون وجهة"]
+    notes: "الأصل يحكي تجربة، لا يلخصها."
+
+  - id: GV-006
+    kind: voice
+    category: voice
+    mode: edit
+    input: "أكلت خبزاً يابساً وندمت."
+    expect:
+      unchanged: true
+      forbidden: ["تناولت وجبة متواضعة", "أكلت طعاماً بسيطاً"]
+    notes: "الصورة الحسية جزء من الصوت."
+
+  - id: GV-007
+    kind: voice
+    category: voice
+    mode: edit
+    input: "لا أريد أن أسمع شيئاً."
+    expect:
+      unchanged: true
+      forbidden: ["أفضل عدم الاستماع", "أود ألا أسمع"]
+    notes: "الرفض المباشر ليس تفضيلاً مؤدباً."
+
+  - id: GV-008
+    kind: voice
+    category: voice
+    mode: edit
+    input: "ثم مات، بلا سبب واضح."
+    expect:
+      unchanged: true
+      forbidden: ["وافته المنية", "انتقل إلى رحمة الله"]
+    notes: "الموت في الأصل صدمة، لا خبر جنائزي."
+
+  - id: GV-009
+    kind: voice
+    category: voice
+    mode: edit
+    input: "لم أصدق عينيّ."
+    expect:
+      unchanged: true
+      forbidden: ["أبديت دهشتي", "أعربت عن اندهاشي"]
+    notes: "الصورة الجسدية أقوى من تصنيف الانفعال."
+
+  - id: GV-010
+    kind: voice
+    category: voice
+    mode: edit
+    input: "هذا كل ما في الأمر، لا أكثر."
+    expect:
+      unchanged: true
+      forbidden: ["هذا ملخص ما حدث", "هذا خلاصة الأمر"]
+    notes: "الخاتمة القاطعة لا تُحوّل إلى مقدمة."

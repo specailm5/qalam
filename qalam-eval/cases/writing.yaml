@@ -1,0 +1,128 @@
+schema_version: 1
+suite: writing
+description: >
+  حالات الكتابة: نص عربي سليم النحو، لكنه مثقل بالحشو والتراكيب المترجمة.
+  تنجح الحالة إذا اختفت `avoid_terms`، وبقي النص داخل حدّ الكلمات إن ذُكر.
+
+cases:
+  - id: GW-001
+    kind: writing
+    category: filler
+    mode: writing
+    input: "تجدر الإشارة إلى أن النتائج إيجابية."
+    expect:
+      avoid_terms: ["تجدر الإشارة إلى"]
+      prefer_terms: ["يُذكر أن"]
+    max_words: 6
+    severity: style
+    source_id: aranjiya
+    notes: "حشو إعلامي؛ «يُذكر» تكفي."
+
+  - id: GW-002
+    kind: writing
+    category: filler
+    mode: writing
+    input: "من الجدير بالذكر أن الخطة نجحت."
+    expect:
+      avoid_terms: ["من الجدير بالذكر"]
+      prefer_terms: ["يُذكر أن"]
+    severity: style
+    source_id: aranjiya
+    notes: "حشو إعلامي."
+
+  - id: GW-003
+    kind: writing
+    category: connective
+    mode: writing
+    input: "على مستوى الأداء، تحسن الفريق."
+    expect:
+      avoid_terms: ["على مستوى"]
+      prefer_terms: ["في الأداء"]
+    severity: style
+    source_id: aranjiya
+    notes: "تركيب مترجم."
+
+  - id: GW-004
+    kind: writing
+    category: filler
+    mode: writing
+    input: "في الوقت الحالي، لا توجد مشكلة."
+    expect:
+      avoid_terms: ["في الوقت الحالي"]
+      prefer_terms: ["الآن"]
+    max_words: 7
+    severity: style
+    source_id: aranjiya
+    notes: "«الآن» تكفي."
+
+  - id: GW-005
+    kind: writing
+    category: filler
+    mode: writing
+    input: "ليس سراً أن الأمر صعب."
+    expect:
+      avoid_terms: ["ليس سراً أن"]
+      prefer_terms: ["من الواضح أن"]
+    severity: style
+    source_id: aranjiya
+    notes: "حشو."
+
+  - id: GW-006
+    kind: writing
+    category: intensifier
+    mode: writing
+    input: "تأثر الاقتصاد بشكل كبير."
+    expect:
+      avoid_terms: ["بشكل كبير"]
+      prefer_terms: ["كثيراً"]
+    max_words: 6
+    severity: style
+    source_id: aranjiya
+    notes: "وصف عام؛ «كثيراً» أدق."
+
+  - id: GW-007
+    kind: writing
+    category: intensifier
+    mode: writing
+    input: "أوضح الفريق موقفه بصورة واضحة."
+    expect:
+      avoid_terms: ["بصورة واضحة"]
+      prefer_terms: ["بوضوح"]
+    severity: style
+    source_id: aranjiya
+    notes: "وصف عام."
+
+  - id: GW-008
+    kind: writing
+    category: connective
+    mode: writing
+    input: "فيما يتعلق بالميزانية، لم يُحسم الأمر."
+    expect:
+      avoid_terms: ["فيما يتعلق بـ"]
+      prefer_terms: ["في الميزانية"]
+    severity: style
+    source_id: aranjiya
+    notes: "تركيب مترجم."
+
+  - id: GW-009
+    kind: writing
+    category: connective
+    mode: writing
+    input: "من خلال ما سبق، نستنتج أن الفكرة سليمة."
+    expect:
+      avoid_terms: ["من خلال"]
+    severity: style
+    source_id: aranjiya
+    notes: "«من خلال» في غير موضعها."
+
+  - id: GW-010
+    kind: writing
+    category: auxiliary
+    mode: writing
+    input: "يلعب دوراً مهماً في الحياة العامة."
+    expect:
+      avoid_terms: ["يلعب دوراً"]
+      prefer_terms: ["له دور مهم"]
+    severity: style
+    source_id: aranjiya
+    notes: "استعارة مسطّحة."

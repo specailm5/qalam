@@ -1,0 +1,247 @@
+schema_version: 1
+suite: grammar-positive
+description: >
+  حالات موجبة: نص فيه خطأ يجب أن يُكتشف ويُصحح. كل حالة تحمل موضعاً واحداً
+  متوقعاً، ومصدراً من سجل المراجع. الخطورة `blocking` تعني أن الخطأ يفسد
+  المعنى أو النحو.
+
+cases:
+  - id: GP-001
+    kind: positive
+    category: negation
+    mode: proofread
+    input: "ولا زلت أذكر منظرها حتى الآن."
+    expect:
+      before: "ولا زلت"
+      after: "وما زلت"
+    severity: blocking
+    source_id: nahw_wafi
+    notes: "لا النافية لا تدخل على الماضي هنا؛ الصواب «ما زلت»."
+
+  - id: GP-002
+    kind: positive
+    category: negation
+    mode: proofread
+    input: "لا زلت أكره ذلك المشهد."
+    expect:
+      before: "لا زلت"
+      after: "ما زلت"
+    severity: blocking
+    source_id: nahw_wafi
+    notes: "نفي الماضي بـ«ما»، لا بـ«لا»."
+
+  - id: GP-003
+    kind: positive
+    category: particle
+    mode: proofread
+    input: "جميعاً إما يسخرون مني."
+    expect:
+      before: "إما يسخرون"
+      after: "إنما يسخرون"
+    severity: blocking
+    source_id: nahw_wafi
+    notes: "«إما» وحدها ناقصة؛ الصواب «إنما» للحصر."
+
+  - id: GP-004
+    kind: positive
+    category: transitivity
+    mode: proofread
+    input: "توقفت التفكير في الأمر."
+    expect:
+      before: "توقفت التفكير"
+      after: "توقفت عن التفكير"
+    severity: blocking
+    source_id: nahw_wafi
+    notes: "«توقف» لازم، ويتعدى بـ«عن»."
+
+  - id: GP-005
+    kind: positive
+    category: transitivity
+    mode: proofread
+    input: "برهن لي صحة الدعوى."
+    expect:
+      before: "برهن لي"
+      after: "برهن على"
+    severity: major
+    source_id: almougem
+    notes: "«برهن» يتعدى بـ«على»."
+
+  - id: GP-006
+    kind: positive
+    category: particle
+    mode: proofread
+    input: "عندما وجودي في الغرفة، سكت الجميع."
+    expect:
+      before: "عندما وجودي"
+      after: "عند وجودي"
+    severity: major
+    source_id: mu_jam_qawaid
+    notes: "«عندما» يليها فعل أو جملة، لا اسم مفرد."
+
+  - id: GP-007
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "لم أعد اهتم لأمره."
+    expect:
+      before: "اهتم لأمره"
+      after: "اهتم بأمره"
+    severity: major
+    source_id: almougem
+    notes: "«اهتم» يتعدى بالباء."
+
+  - id: GP-008
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "عاد لتلك التعاسة من جديد."
+    expect:
+      before: "عاد لتلك"
+      after: "عاد إلى تلك"
+    severity: major
+    source_id: almougem
+    notes: "«عاد» يتعدى بـ«إلى»."
+
+  - id: GP-009
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "تخلص عن الفوضى أخيراً."
+    expect:
+      before: "تخلص عن"
+      after: "تخلص من"
+    severity: major
+    source_id: almougem
+    notes: "«تخلص» يتعدى بـ«من»."
+
+  - id: GP-010
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "نجا عن الهلاك بأعجوبة."
+    expect:
+      before: "نجا عن"
+      after: "نجا من"
+    severity: major
+    source_id: almougem
+    notes: "«نجا» يتعدى بـ«من»."
+
+  - id: GP-011
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "تعجب على جرأته."
+    expect:
+      before: "تعجب على"
+      after: "تعجب من"
+    severity: major
+    source_id: almougem
+    notes: "«تعجب» يتعدى بـ«من»."
+
+  - id: GP-012
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "سخر على جهله."
+    expect:
+      before: "سخر على"
+      after: "سخر من"
+    severity: major
+    source_id: almougem
+    notes: "«سخر» يتعدى بـ«من»."
+
+  - id: GP-013
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "استغنى من المساعدة."
+    expect:
+      before: "استغنى من"
+      after: "استغنى عن"
+    severity: major
+    source_id: almougem
+    notes: "«استغنى» يتعدى بـ«عن»."
+
+  - id: GP-014
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "رضي على القضاء."
+    expect:
+      before: "رضي على القضاء"
+      after: "رضي بالقضاء"
+    severity: major
+    source_id: almougem
+    notes: "«رضي» يتعدى بالباء."
+
+  - id: GP-015
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "وصل لبيته متأخراً."
+    expect:
+      before: "وصل لبيته"
+      after: "وصل إلى بيته"
+    severity: major
+    source_id: almougem
+    notes: "«وصل» يتعدى بـ«إلى»."
+
+  - id: GP-016
+    kind: positive
+    category: preposition
+    mode: proofread
+    input: "لجأ لربه في الشدة."
+    expect:
+      before: "لجأ لربه"
+      after: "لجأ إلى ربه"
+    severity: major
+    source_id: almougem
+    notes: "«لجأ» يتعدى بـ«إلى»."
+
+  - id: GP-017
+    kind: positive
+    category: agreement
+    mode: proofread
+    input: "تراءت لي أن أشياء كثيرة قد وُجدت."
+    expect:
+      before: "تراءت لي أن"
+      after: "تراءى لي أن"
+    severity: major
+    source_id: nahw_wafi
+    notes: "الفاعل مصدر مؤول مفرد مذكر، فالفعل مفرد مذكر."
+
+  - id: GP-018
+    kind: positive
+    category: quantity
+    mode: proofread
+    input: "جاء ثلاثة نساء إلى الباب."
+    expect:
+      before: "ثلاثة نساء"
+      after: "ثلاث نساء"
+    severity: major
+    source_id: nahw_wafi
+    notes: "العدد ٣–١٠ يخالف المعدود."
+
+  - id: GP-019
+    kind: positive
+    category: quantity
+    mode: proofread
+    input: "حضر أحد عشر رجل."
+    expect:
+      before: "أحد عشر رجل"
+      after: "أحد عشر رجلاً"
+    severity: major
+    source_id: nahw_wafi
+    notes: "تمييز ١١–٩٩ مفرد منصوب."
+
+  - id: GP-020
+    kind: positive
+    category: agreement
+    mode: proofread
+    input: "جاء الرجل الحسنَ خلقه."
+    expect:
+      before: "الحسنَ خلقه"
+      after: "الحسنُ خلقه"
+    severity: major
+    source_id: nahw_wafi
+    notes: "النعت السببي يتبع الموصوف في الإعراب."

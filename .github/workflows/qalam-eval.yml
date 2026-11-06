@@ -1,0 +1,40 @@
+name: qalam-eval
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - 'qalam-eval/**'
+      - 'skills/**'
+  pull_request:
+    paths:
+      - 'qalam-eval/**'
+      - 'skills/**'
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    name: Validate corpus and baseline
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pyyaml
+
+      - name: Check cases
+        run: python qalam-eval/runner.py check --min-cases 100
+
+      - name: Compare against baseline
+        run: python qalam-eval/runner.py baseline --assert qalam-eval/baseline.json
+
+      - name: Exercise external runner contract
+        run: python qalam-eval/runner.py run --command "python qalam-eval/example_agent.py" > /dev/null

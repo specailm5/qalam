@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-06T13:12:28Z",
+  "case_count": 100,
+  "metrics": {
+    "cases": 100,
+    "passed": 94,
+    "overall_pass_rate": 0.94,
+    "recall": 0.8,
+    "precision": 1.0,
+    "overcorrection": 0.0,
+    "voice_preservation": 1.0,
+    "calque_removal": 0.933,
+    "translation_pass": 0.9,
+    "writing_pass": 1.0,
+    "negative_rejection": 1.0,
+    "by_kind": {
+      "calque": {
+        "cases": 15,
+        "passed": 14,
+        "rate": 0.933
+      },
+      "negative": {
+        "cases": 20,
+        "passed": 20,
+        "rate": 1.0
+      },
+      "neutral": {
+        "cases": 15,
+        "passed": 15,
+        "rate": 1.0
+      },
+      "positive": {
+        "cases": 20,
+        "passed": 16,
+        "rate": 0.8
+      },
+      "translation": {
+        "cases": 10,
+        "passed": 9,
+        "rate": 0.9
+      },
+      "voice": {
+        "cases": 10,
+        "passed": 10,
+        "rate": 1.0
+      },
+      "writing": {
+        "cases": 10,
+        "passed": 10,
+        "rate": 1.0
+      }
+    }
+  }
+}

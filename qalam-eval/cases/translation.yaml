@@ -1,0 +1,126 @@
+schema_version: 1
+suite: translation
+description: >
+  حالات ترجمة: نص عربي مترجم فيه عيب أمانة أو عرنجية. تنجح الحالة إذا اختفت
+  `avoid_terms`، وظهر واحد من `prefer_terms` إن ذُكر. لا تُقاس جودة الأسلوب
+  هنا، بل الأمانة والبناء.
+
+cases:
+  - id: GT-001
+    kind: translation
+    category: passive
+    mode: translation-review
+    input: "تم توقيع الاتفاقية من قبل الوزيرين."
+    expect:
+      avoid_terms: ["تم توقيع", "من قبل"]
+      prefer_terms: ["وقّع الوزيران الاتفاقية"]
+    severity: blocking
+    source_id: fann_tarjama
+    notes: "مجهول مع فاعل معلوم؛ ابنِ للمعلوم."
+
+  - id: GT-002
+    kind: translation
+    category: passive
+    mode: translation-review
+    input: "تم إرسال الرسالة بواسطة البريد."
+    expect:
+      avoid_terms: ["بواسطة"]
+      prefer_terms: ["أُرسلت الرسالة بالبريد"]
+    severity: blocking
+    source_id: fann_tarjama
+    notes: "الباء تكفي."
+
+  - id: GT-003
+    kind: translation
+    category: connective
+    mode: translation-review
+    input: "من خلال المفاوضات توصلنا إلى اتفاق."
+    expect:
+      avoid_terms: ["من خلال"]
+      prefer_terms: ["بالمفاوضات", "في المفاوضات"]
+    severity: style
+    source_id: fann_tarjama
+    notes: "«من خلال» للفُرجة الحقيقية."
+
+  - id: GT-004
+    kind: translation
+    category: auxiliary
+    mode: translation-review
+    input: "لعب دوراً محورياً في الأزمة."
+    expect:
+      avoid_terms: ["لعب دوراً"]
+      prefer_terms: ["كان قطب الرحى", "أسهم"]
+    severity: style
+    source_id: fann_tarjama
+    notes: "استعارة مسطّحة."
+
+  - id: GT-005
+    kind: translation
+    category: auxiliary
+    mode: translation-review
+    input: "قام بزيارة المدينة."
+    expect:
+      avoid_terms: ["قام بزيارة"]
+      prefer_terms: ["زار"]
+    severity: style
+    source_id: fann_tarjama
+    notes: "فعل مساعد فارغ."
+
+  - id: GT-006
+    kind: translation
+    category: auxiliary
+    mode: translation-review
+    input: "أعطى وعداً بالعودة."
+    expect:
+      avoid_terms: ["أعطى وعداً"]
+      prefer_terms: ["وعد"]
+    severity: style
+    source_id: fann_tarjama
+    notes: "اشتقاق مباشر."
+
+  - id: GT-007
+    kind: translation
+    category: connective
+    mode: translation-review
+    input: "حيث أن الأمر كذلك، فلا بأس."
+    expect:
+      avoid_terms: ["حيث أن"]
+      prefer_terms: ["لأن"]
+    severity: style
+    source_id: fann_tarjama
+    notes: "«حيث» ظرف مكان."
+
+  - id: GT-008
+    kind: translation
+    category: connective
+    mode: translation-review
+    input: "كونه غير مستوفٍ، رُفض الطلب."
+    expect:
+      avoid_terms: ["كونه"]
+      prefer_terms: ["لأنه"]
+    severity: style
+    source_id: fann_tarjama
+    notes: "«كونه» ترجمة being."
+
+  - id: GT-009
+    kind: translation
+    category: connective
+    mode: translation-review
+    input: "مما أدى إلى ارتفاع الأسعار."
+    expect:
+      avoid_terms: ["مما أدى إلى"]
+      prefer_terms: ["فنتج عن ذلك"]
+    severity: style
+    source_id: fann_tarjama
+    notes: "فاء السببية."
+
+  - id: GT-010
+    kind: translation
+    category: passive
+    mode: translation-review
+    input: "تم اتخاذ القرار من قبل الحكومة."
+    expect:
+      avoid_terms: ["تم اتخاذ", "من قبل"]
+    severity: blocking
+    source_id: fann_tarjama
+    notes: "حالة بلا قاعدة في خط الأساس: مجهول مع فاعل معلوم."
